@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -10,15 +11,16 @@ import {
   UseGuards,
   Version,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ClassesService } from './classes.service';
 import { CreateClassDto } from './dto/create-class.dto';
 import { AuthGuard } from '../auth/auth.guard';
 import { StaffGuard } from '../auth/staff.guard';
 import { ListClassesQueryDto } from './dto/find-classes-query.dto';
 
+@ApiTags('classes')
 @Controller('classes')
 export class ClassesController {
-  // Inyectamos el servicio que consulta las clases.
   constructor(private readonly classesService: ClassesService) {}
 
   // GET /api/classes
@@ -27,6 +29,7 @@ export class ClassesController {
   findAll(@Query('activity') activity?: string) {
     return this.classesService.findAll(activity);
   }
+
   // GET /api/v2/classes
   @Get()
   @Version('2')
@@ -39,15 +42,19 @@ export class ClassesController {
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.classesService.findOne(id);
   }
+
   // POST /api/classes
   @Post()
   @UseGuards(AuthGuard, StaffGuard)
+  @ApiBearerAuth()
   create(@Body() dto: CreateClassDto) {
     return this.classesService.create(dto);
   }
+
   // DELETE /api/classes/:id
   @Delete(':id')
   @UseGuards(AuthGuard, StaffGuard)
+  @ApiBearerAuth()
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.classesService.remove(id);
   }

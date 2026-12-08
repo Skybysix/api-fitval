@@ -1,9 +1,12 @@
+
 import { Controller, Get } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import { Pool } from 'pg';
 
+@ApiTags('health')
 @Controller()
 export class AppController {
-  constructor(private readonly pool: Pool) {} // NestJS nos da el Pool
+  constructor(private readonly pool: Pool) {}
 
   // GET /api/health: ¿está viva la API? ¿y la base de datos?
   @Get('health')

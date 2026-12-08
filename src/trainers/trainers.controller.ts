@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -12,6 +13,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
 
 import { TrainersService } from './trainers.service';
@@ -33,6 +35,7 @@ const photoPipe = new ParseFilePipe({
   ],
 });
 
+@ApiTags('trainers')
 @Controller('trainers')
 export class TrainersController {
   constructor(
@@ -49,6 +52,7 @@ export class TrainersController {
   // POST /api/v1/trainers (solo personal del gimnasio)
   @Post()
   @UseGuards(AuthGuard, StaffGuard)
+  @ApiBearerAuth()
   create(@Body() dto: CreateTrainerDto) {
     return this.trainersService.create(dto);
   }
@@ -56,6 +60,7 @@ export class TrainersController {
   // POST /api/v1/trainers/:id/photo (subir foto del monitor)
   @Post(':id/photo')
   @UseGuards(AuthGuard, StaffGuard)
+  @ApiBearerAuth()
   @UseInterceptors(FileInterceptor('photo'))
   async uploadPhoto(
     @Param('id', ParseIntPipe) id: number,
